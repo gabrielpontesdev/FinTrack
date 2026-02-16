@@ -3,20 +3,21 @@ package model;
 import java.time.LocalDate;
 
 public class Transacao {
-
+		
 		private String descricao;
 		private double valor;
-		private boolean ehReceita;
 		private LocalDate data;
+		private TipoTransacao tipo;
 		
-		public Transacao(String descricao, double valor, boolean ehReceita, LocalDate data) {
-			super();
+		public Transacao(String descricao, double valor, TipoTransacao tipo) {
 			this.descricao = descricao;
 			this.valor = valor;
-			this.ehReceita = ehReceita;
-			this.data = data;
+			this.data = LocalDate.now(); //Data ATUAL
+			this.tipo = tipo; 
 		}
-
+		
+		//Getters e Setters
+		
 		public String getDescricao() {
 			return descricao;
 		}
@@ -33,14 +34,6 @@ public class Transacao {
 			this.valor = valor;
 		}
 
-		public boolean isEhReceita() {
-			return ehReceita;
-		}
-
-		public void setEhReceita(boolean ehReceita) {
-			this.ehReceita = ehReceita;
-		}
-
 		public LocalDate getData() {
 			return data;
 		}
@@ -49,12 +42,18 @@ public class Transacao {
 			this.data = data;
 		}
 
-		public String toString() {
-			return "Transacao [descricao=" + descricao + ", valor=" + valor + ", ehReceita=" + ehReceita + ", data="
-					+ data + "]";
+		public TipoTransacao getTipo() {
+			return tipo;
 		}
-		
-		
+
+		public void setTipo(TipoTransacao tipo) {
+			this.tipo = tipo;
+		}
+
+		@Override
+		public String toString() {
+			return "Transacao [descricao=" + descricao + ", valor=" + valor + ", data=" + data + ", tipo=" + tipo + "]";
+		}
 		
 		
 }

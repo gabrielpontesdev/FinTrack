@@ -13,9 +13,11 @@ public class Program {
 		
 		FinTracker fintracker = new FinTracker();
 		
-		System.out.print("===== FINTRACK - SEU CONTROLE FINANCEIRO =====");
+		System.out.println("===== FINTRACK - SEU CONTROLE FINANCEIRO =====");
 		
 		int opcao = 0;
+		
+		// LOOP do Programa
 		
 		do {
 			System.out.println("1. Adiconar nova transação");

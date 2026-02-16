@@ -2,3 +2,5 @@ bin/
 .log
 .DS_Store
 Thumbs.db
+.metadata/
+.settings
