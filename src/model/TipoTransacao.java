@@ -1,10 +1,7 @@
 package model;
 
-public class TipoTransacao {
-	
-	public enum tipoTransacao {
+public enum TipoTransacao {
 		RECEITA,
 		DESPESA
-	}
-
 }
+

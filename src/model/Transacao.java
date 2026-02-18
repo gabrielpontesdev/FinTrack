@@ -54,6 +54,4 @@ public class Transacao {
 		public String toString() {
 			return "Transacao [descricao=" + descricao + ", valor=" + valor + ", data=" + data + ", tipo=" + tipo + "]";
 		}
-		
-		
 }
