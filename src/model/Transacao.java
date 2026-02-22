@@ -4,11 +4,13 @@ import java.time.LocalDate;
 
 public class Transacao {
 		
+		//Atributos
 		private String descricao;
 		private double valor;
 		private LocalDate data;
 		private TipoTransacao tipo;
 		
+		//Construtor
 		public Transacao(String descricao, double valor, TipoTransacao tipo) {
 			this.descricao = descricao;
 			this.valor = valor;
@@ -50,8 +52,7 @@ public class Transacao {
 			this.tipo = tipo;
 		}
 
-		@Override
 		public String toString() {
-			return "Transacao [descricao=" + descricao + ", valor=" + valor + ", data=" + data + ", tipo=" + tipo + "]";
+			return "Transacao [descricao: " + descricao + ", valor = " + valor + ", data: " + data + ", tipo : " + tipo + "]";
 		}
 }

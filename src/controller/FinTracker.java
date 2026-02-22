@@ -20,6 +20,7 @@ public class FinTracker {
 	public void listarTransacoes() {
 		if (transacoes.isEmpty()) {
 			System.out.println("Nenhuma transação cadastrada.");
+			System.out.println();
 			return;
 		}
 
@@ -27,6 +28,7 @@ public class FinTracker {
 		for (Transacao t : transacoes) {
 			System.out.println(contador + ". " + t);
 			contador++;
+			System.out.println();
 		}
 
 	}
@@ -37,10 +39,10 @@ public class FinTracker {
 			System.out.println("Índice inválido!");
 			return;
 		}
-			Transacao removida = transacoes.remove(indice);
-			System.out.println("Transação removida: " + removida.getDescricao());
+		Transacao removida = transacoes.remove(indice);
+		System.out.println("Transação removida: " + removida.getDescricao());
 
-		}
+	}
 
 	public double calcularSaldoTotal() {
 		double saldo = 0.0;
@@ -49,7 +51,6 @@ public class FinTracker {
 			if (t.getTipo() == TipoTransacao.RECEITA) {
 				// Soma RECEITA
 				saldo += t.getValor();
-
 			} else if (t.getTipo() == TipoTransacao.DESPESA) {
 				saldo -= t.getValor(); // Subtrai DESPESA
 			}

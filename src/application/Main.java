@@ -4,67 +4,102 @@ import java.util.Locale;
 import java.util.Scanner;
 
 import controller.FinTracker;
+import model.TipoTransacao;
+import model.Transacao;
 
 public class Main {
 
 	public static void main(String[] args) {
 		Locale.setDefault(Locale.US);
 		Scanner sc = new Scanner(System.in);
-		
+
 		FinTracker fintracker = new FinTracker();
-		
+
 		System.out.println("===== FINTRACK - SEU CONTROLE FINANCEIRO =====");
-		
+
 		int opcao = 0;
-		
-		// LOOP do Programa
-		
+
+		// LOOP do Programa com Do While
+
 		do {
 			System.out.println("1. Adiconar nova transação");
 			System.out.println("2. Listar transações");
 			System.out.println("3. Mostrar saldo atual");
 			System.out.println("4. Remover transação");
 			System.out.println("5. Sair");
-			
+
 			opcao = sc.nextInt();
-			
+			sc.nextLine();
 			System.out.println();
-			
-			switch(opcao) {
-				case 1:
-					
+
+			switch (opcao) {
+			case 1:
+				System.out.print("Digite a descrição: ");
+				String descricao = sc.nextLine();
+
+				System.out.print("Digite o valor: ");
+				double valor = sc.nextDouble();
+				sc.nextLine();
+
+				System.out.println("Escolha o tipo: ");
+				System.out.println("[1] Receita ");
+				System.out.println("[2] Despesa ");
+
+				System.out.print("Opção: ");
+				int opcaoTipo = sc.nextInt();
+				sc.nextLine();
+
+				TipoTransacao tipo;
+
+				if (opcaoTipo == 1) {
+					tipo = TipoTransacao.RECEITA;
+				} else if (opcaoTipo == 2) {
+					tipo = TipoTransacao.DESPESA;
+				} else {
+					System.out.println("Opção inválida, tente novamente... ");
+					break;
+				}
+
+				Transacao novaTransacao = new Transacao(descricao, valor, tipo);
+
+				fintracker.adicionarTransacao(novaTransacao);
+
+				System.out.println();
+
 				break;
 				
-				case 2:
-					
-					break;
-					
-				case 3:
-					
-					break;
-					
-				case 4:
-					
-					break;
-					
-				case 5:
-					System.out.println("Saindo do sistema...");
-					break;
-					
-				default:
-					System.out.println("Opção inválida!");
-					System.out.println();
+			case 2:
+				fintracker.listarTransacoes();
+
+				break;
+
+			case 3:
+				double saldo = fintracker.calcularSaldoTotal();
+				System.out.println("Saldo: " + saldo);
+
+				break;
+
+			case 4:
+				fintracker.listarTransacoes();
+				System.out.print("Digite o número da transação a remover: ");
+				int numero = sc.nextInt();
+				int indice = numero - 1;
+				fintracker.removerTransacao(indice);
+				System.out.println();
+
+				break;
+
+			case 5:
+				System.out.println("Saindo do sistema...");
+				break;
+
+			default:
+				System.out.println("Opção inválida!");
+				System.out.println();
 			}
-		
+
 		} while (opcao != 5);
-		
-		
-		
-		
-		
-		
-		
-		
+
 		sc.close();
 	}
 
