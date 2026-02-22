@@ -6,6 +6,7 @@ import java.util.Scanner;
 import controller.FinTracker;
 import model.TipoTransacao;
 import model.Transacao;
+import model.TransacaoMensal;
 
 public class Main {
 
@@ -26,7 +27,8 @@ public class Main {
 			System.out.println("2. Listar transações");
 			System.out.println("3. Mostrar saldo atual");
 			System.out.println("4. Remover transação");
-			System.out.println("5. Sair");
+			System.out.println("5. Adiconar nova transação mensal");
+			System.out.println("6. Sair");
 
 			opcao = sc.nextInt();
 			sc.nextLine();
@@ -88,8 +90,46 @@ public class Main {
 				System.out.println();
 
 				break;
-
+				
 			case 5:
+				System.out.print("Digite a descrição: ");
+				String descricaoMensal = sc.nextLine();
+
+				System.out.print("Digite o valor: ");
+				double valorMensal = sc.nextDouble();
+				sc.nextLine();
+				
+				System.out.print("Digite o dia do vencimento: ");
+				int diaVencimento = sc.nextInt();
+
+				System.out.println("Escolha o tipo: ");
+				System.out.println("[1] Receita ");
+				System.out.println("[2] Despesa ");
+
+				System.out.print("Opção: ");
+				int opcaoTipoMensal = sc.nextInt();
+				sc.nextLine();
+
+				TipoTransacao tipoMensal = null;
+				
+				if (opcaoTipoMensal == 1) {
+					tipoMensal = TipoTransacao.RECEITA;
+				} else if (opcaoTipoMensal == 2) {
+					tipoMensal = TipoTransacao.DESPESA;
+				} else {
+					System.out.println("Opção inválida, tente novamente... ");
+					break;
+				}
+				
+				TransacaoMensal novaTransacaoMensal = new TransacaoMensal(descricaoMensal, valorMensal, tipoMensal, diaVencimento);
+
+				fintracker.adicionarTransacao(novaTransacaoMensal);
+
+				System.out.println();
+				
+				break;
+				
+			case 6:
 				System.out.println("Saindo do sistema...");
 				break;
 
@@ -98,7 +138,7 @@ public class Main {
 				System.out.println();
 			}
 
-		} while (opcao != 5);
+		} while (opcao != 6);
 
 		sc.close();
 	}
