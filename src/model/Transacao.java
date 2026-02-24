@@ -4,13 +4,13 @@ import java.time.LocalDate;
 
 public class Transacao {
 		
-		//Atributos
+		// Atributos
 		private String descricao;
 		private double valor;
 		private LocalDate data;
 		private TipoTransacao tipo;
 		
-		//Construtor
+		// Construtor
 		public Transacao(String descricao, double valor, TipoTransacao tipo) {
 			this.descricao = descricao;
 			this.valor = valor;
@@ -18,7 +18,7 @@ public class Transacao {
 			this.tipo = tipo; 
 		}
 		
-		//Getters e Setters
+		// Getters e Setters
 		
 		public String getDescricao() {
 			return descricao;

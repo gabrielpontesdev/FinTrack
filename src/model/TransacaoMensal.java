@@ -2,15 +2,15 @@ package model;
 
 public class TransacaoMensal extends Transacao {
 	
-	//Atributo para o dia da transação mensal
+	// Atributo para o dia da transação mensal
 	private int diaVencimento;
 	
 	public TransacaoMensal(String descricaoMensal, double valorMensal, TipoTransacao tipoMensal, int diaVencimento) {
-		super(descricaoMensal, valorMensal, tipoMensal); //Chama o consturutor da classe mãe
+		super(descricaoMensal, valorMensal, tipoMensal); // Repassa os parâmetros para o construtor da classe mãe (Transacao)
 		this.diaVencimento = diaVencimento;
 	}
 
-	//Getters e Setters
+	//Getter e Setter
 	
 	public int getDiaVencimento() {
 		return diaVencimento;

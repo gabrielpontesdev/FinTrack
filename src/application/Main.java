@@ -41,7 +41,7 @@ public class Main {
 
 				System.out.print("Digite o valor: ");
 				double valor = sc.nextDouble();
-				sc.nextLine();
+				sc.nextLine(); // Limpeza de buffer
 
 				System.out.println("Escolha o tipo: ");
 				System.out.println("[1] Receita ");
@@ -49,7 +49,6 @@ public class Main {
 
 				System.out.print("Opção: ");
 				int opcaoTipo = sc.nextInt();
-				sc.nextLine();
 
 				TipoTransacao tipo;
 
@@ -58,7 +57,7 @@ public class Main {
 				} else if (opcaoTipo == 2) {
 					tipo = TipoTransacao.DESPESA;
 				} else {
-					System.out.println("Opção inválida, tente novamente... ");
+					System.out.println("Opção inválida, tente novamente! ");
 					break;
 				}
 
@@ -69,9 +68,9 @@ public class Main {
 				System.out.println();
 
 				break;
-				
+
 			case 2:
-				fintracker.listarTransacoes();
+				fintracker.listarTransacoes(); // Chamando metódo para listar as transações
 
 				break;
 
@@ -85,12 +84,12 @@ public class Main {
 				fintracker.listarTransacoes();
 				System.out.print("Digite o número da transação a remover: ");
 				int numero = sc.nextInt();
-				int indice = numero - 1;
+				int indice = numero - 1; // Conversão da contagem do usuário (inicia em 1) para o índice do Java (inicia em 0)
 				fintracker.removerTransacao(indice);
 				System.out.println();
 
 				break;
-				
+
 			case 5:
 				System.out.print("Digite a descrição: ");
 				String descricaoMensal = sc.nextLine();
@@ -98,7 +97,7 @@ public class Main {
 				System.out.print("Digite o valor: ");
 				double valorMensal = sc.nextDouble();
 				sc.nextLine();
-				
+
 				System.out.print("Digite o dia do vencimento: ");
 				int diaVencimento = sc.nextInt();
 
@@ -110,31 +109,32 @@ public class Main {
 				int opcaoTipoMensal = sc.nextInt();
 				sc.nextLine();
 
-				TipoTransacao tipoMensal = null;
-				
+				TipoTransacao tipoMensal = null; // Valor inicial nulo antes da escolha do usuário
+
 				if (opcaoTipoMensal == 1) {
 					tipoMensal = TipoTransacao.RECEITA;
 				} else if (opcaoTipoMensal == 2) {
 					tipoMensal = TipoTransacao.DESPESA;
 				} else {
-					System.out.println("Opção inválida, tente novamente... ");
+					System.out.println("Opção inválida, tente novamente!");
 					break;
 				}
-				
-				TransacaoMensal novaTransacaoMensal = new TransacaoMensal(descricaoMensal, valorMensal, tipoMensal, diaVencimento);
+
+				TransacaoMensal novaTransacaoMensal = new TransacaoMensal(descricaoMensal, valorMensal, tipoMensal,
+						diaVencimento);
 
 				fintracker.adicionarTransacao(novaTransacaoMensal);
 
 				System.out.println();
-				
+
 				break;
-				
+
 			case 6:
-				System.out.println("Saindo do sistema...");
+				System.out.println("Saindo do FINTRACK - SEU CONTROLE FINANCEIRO");
 				break;
 
 			default:
-				System.out.println("Opção inválida!");
+				System.out.println("Opção inválida! Tente as opções válidas");
 				System.out.println();
 			}
 
